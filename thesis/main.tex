@@ -1,0 +1,57 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage[autostyle]{csquotes}
+
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{subcaption}
+
+\graphicspath{
+    {figures/}
+    {figures/external/}
+    {figures/generated/}
+}
+
+\usepackage[
+    backend=biber,
+    style=ieee,
+    sorting=none
+]{biblatex}
+
+\addbibresource{references.bib}
+
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\input{frontmatter/titlepage}
+
+\pagenumbering{roman}
+\input{frontmatter/abstract}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/01_introduction}
+\input{chapters/02_background}
+\input{chapters/03_methodology}
+\input{chapters/04_experiments}
+\input{chapters/05_results}
+\input{chapters/06_conclusions}
+
+\printbibliography
+
+\end{document}

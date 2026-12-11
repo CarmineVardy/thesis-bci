@@ -1,5 +1,13 @@
 dataset/
 
+.vscode/*
+!.vscode/settings.json
+
+thesis/build/
+
+
+# VS Code: mantieni le impostazioni condivise
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

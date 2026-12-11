@@ -1,0 +1,20 @@
+\chapter{Experiments}
+
+Gli iperparametri principali sono riassunti in Tabella~\ref{tab:iperparametri}.
+
+\begin{table}[htbp]
+    \centering
+    \caption[Iperparametri dell'architettura baseline]{Iperparametri principali dell'architettura baseline (valori di esempio).}
+    \label{tab:iperparametri}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        \textbf{Componente} & \textbf{Parametro} & \textbf{Valore} \\
+        \midrule
+        Preprocessing & Banda passante       & 1--45 Hz \\
+                      & Frequenza di campionamento & 256 Hz \\
+        Spettrogramma & Finestra STFT        & 0,5 s \\
+        ViT-B/16      & Blocchi / teste      & 12 / 12 \\
+        Loss          & $\lambda$            & $\{0;\ 0{,}1;\ 0{,}3;\ 1\}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
