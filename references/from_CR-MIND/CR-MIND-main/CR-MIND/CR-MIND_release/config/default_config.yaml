@@ -1,0 +1,111 @@
+# CCRMIND 默认配置文件
+
+# 数据集配置
+dataset:
+  name: "Jeong2020"  # 数据集名称: "Jeong2020" 或 "eegheal"
+  paradigm: "twist_realMove"  # 实验范式
+  modal_type: "eeg_emg"  # 模态类型: "eeg", "emg", "eeg_emg"
+  
+  # 数据路径
+  jeong2020_dir: "../Datasets/Jeong2020/RawData/RawData/"
+  eegheal_dir: "../Datasets/eegheal/"
+  
+  # 数据长度（采样点数）
+  eeg_length: 1000
+  emg_length: 5000
+  
+  # 受试者ID将自动设置
+
+# 模型配置
+model:
+  name: "CCRMIND"
+  
+  # EEG特征提取器配置
+  eeg_temporal_layers: 2
+  eeg_temporal_channels: [32, 64]
+  eeg_temporal_kernels: [2, 2]
+  eeg_temporal_pools: [4, 4]
+  
+  eeg_spatial_layers: 2
+  eeg_spatial_channels: [2, 4]
+  eeg_spatial_kernels: [2, 4]
+  eeg_spatial_pools: [8, 8]
+  
+  # EMG特征提取器配置
+  emg_temporal_layers: 3
+  emg_temporal_channels: [64, 64, 64]
+  emg_temporal_kernels: [3, 3, 3]
+  emg_temporal_pools: [4, 4, 4]
+  
+  emg_spatial_layers: 2
+  emg_spatial_channels: [2, 4]
+  emg_spatial_kernels: [2, 4]
+  emg_spatial_pools: [8, 16]
+  
+  # 投影层配置
+  projection_dim: 256
+  projection_hidden_dim: 512
+  
+  # 交叉注意力配置
+  attention_heads: 8
+  attention_dim: 64
+  spatial_attention_dim: 64
+  
+  # Dropout
+  dropout: 0.5
+  
+  # 重建分支配置
+  enable_reconstruction: true
+  decoder_hidden_dim: 512
+
+# 训练配置
+training:
+  # 基础训练参数
+  epochs: 50
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0
+  
+  # 学习率调度
+  use_scheduler: true
+  scheduler_type: "cosine"
+  
+  # 损失函数权重
+  loss_weight_contrastive: 0.5
+  loss_weight_reconstruction: 0.5
+  contrastive_temperature: 0.3
+  
+  # 重建损失配置
+  recon_use_mse: true
+  recon_use_mae: true
+  recon_use_freq: true
+  recon_freq_weight: 0.3
+  
+  # 验证设置
+  validation_method: "loso"  # "loso" 或 "kfold"
+  kfold_splits: 5
+  
+  # 早停
+  early_stopping: true
+  patience: 10
+  
+  # 随机种子
+  seed: 42
+  
+  # 设备
+  device: "cuda"
+  num_workers: 4
+
+# 日志和保存配置
+logging:
+  save_dir: "./experiments"
+  experiment_name: "ccrmind_jeong2020_twist"
+  
+  log_level: "INFO"
+  
+  save_checkpoint_every: 10
+  save_best_only: true
+  
+  enable_tensorboard: false
+  visualize_reconstruction: false
+
