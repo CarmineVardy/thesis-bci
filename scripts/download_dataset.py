@@ -1,58 +1,81 @@
-# From GigaDB (full dataset)
+import os
+import shutil
+import tarfile
+from pathlib import Path
 
+import kagglehub
+import requests
 
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "dataset" / "Jeong2020"
+DATASET_DIR = ROOT / "dataset"
 
-
-BASE = "https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/live/pub/10.5524/100001_101000/100788/"
-
-FILES = [
-  "EOG_ConvertedData.tar.gz", "EMG_ConvertedData.tar.gz", "EEG_ConvertedData.tar.gz", 
-  "RawData.tar.gz",
+JEONG_URL = "https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/live/pub/10.5524/100001_101000/100788/"
+JEONG_FILES = [
+    "EOG_ConvertedData.tar.gz",
+    "EMG_ConvertedData.tar.gz",
+    "EEG_ConvertedData.tar.gz",
+    "RawData.tar.gz",
 ]
 
-for rel in FILES:
-  dest = OUT / rel.removesuffix(".tar.gz").removesuffix(".zip")
-  if dest.exists():
-    print(f"✓ {rel}")
-    continue
-  dest.parent.mkdir(parents=True, exist_ok=True)
-  print(f"↓ {rel} ...")
-
-  with requests.get(BASE + rel, stream=True, timeout=120) as r:
-    r.raise_for_status()
-    if rel.endswith(".tar.gz"):        # stream-extract, archive never saved
-      r.raw.decode_content = False
-      with tarfile.open(fileobj=r.raw, mode="r|gz") as tar:
-        tar.extractall(dest, filter="data")
-    elif rel.endswith(".zip"):         # small: extract from memory
-      zipfile.ZipFile(io.BytesIO(r.content)).extractall(dest)
-    else:                              # plain file
-      with open(dest, "wb") as f:
-        for chunk in r.iter_content(8 * 1024 * 1024):
-          f.write(chunk)
-
-print("Done.")
-'''
+EEGHEAL_HANDLE = "dawnljmzzz/eegheal"
 
 
-'''
-# EEGHeal from Kaggle – extracted, copied to Drive
+def log(message):
+    print(message, flush=True)
 
-import shutil
-import kagglehub
-from pathlib import Path
 
-OUT = Path("/content/drive/MyDrive/Tesi/Dataset/EEGHeal")
-TMP = OUT.with_name("EEGHeal_partial")
+def download_and_extract_tar(url, dest):
+    partial = dest.with_name(dest.name + "_partial")
+    shutil.rmtree(partial, ignore_errors=True)
+    partial.mkdir(parents=True)
 
-if OUT.exists():
-  print("✓ EEGHeal already on Drive")
-else:
-  path = kagglehub.dataset_download("dawnljmzzz/eegheal")  # downloads + extracts to local cache
-  shutil.rmtree(TMP, ignore_errors=True)
-  shutil.copytree(path, TMP)
-  TMP.rename(OUT)  # renamed only when the copy is complete
-  print("Done:", OUT)
+    with requests.get(url, stream=True, timeout=120) as response:
+        response.raise_for_status()
+        response.raw.decode_content = False
+        with tarfile.open(fileobj=response.raw, mode="r|gz") as tar:
+            tar.extractall(partial, filter="data")
+
+    partial.rename(dest)
+
+
+def download_jeong2020():
+    out = DATASET_DIR / "Jeong2020"
+
+    for filename in JEONG_FILES:
+        dest = out / filename.removesuffix(".tar.gz")
+        if dest.exists():
+            log(f"[Jeong2020] {filename} already downloaded")
+            continue
+        log(f"[Jeong2020] Downloading {filename} ...")
+        download_and_extract_tar(JEONG_URL + filename, dest)
+        log(f"[Jeong2020] {filename} done")
+
+
+def download_eegheal():
+    out = DATASET_DIR / "EEGHeal"
+
+    if out.exists():
+        log("[EEGHeal] Already downloaded")
+        return
+
+    cache = DATASET_DIR / ".kagglehub_cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    os.environ["KAGGLEHUB_CACHE"] = str(cache)
+
+    log("[EEGHeal] Downloading ...")
+    path = Path(kagglehub.dataset_download(EEGHEAL_HANDLE))
+    path.rename(out)
+    shutil.rmtree(cache, ignore_errors=True)
+    log("[EEGHeal] Done")
+
+
+def main():
+    DATASET_DIR.mkdir(parents=True, exist_ok=True)
+    download_jeong2020()
+    download_eegheal()
+    log(f"All datasets are in {DATASET_DIR}")
+
+
+if __name__ == "__main__":
+    main()
