@@ -1,4 +1,4 @@
-"""Filter the usable recordings and save their epochs, as described in one of configs/preprocessing_*.yaml."""
+"""Filter the usable recordings and save their epochs, as described in configs/preprocessing.yaml."""
 import argparse
 
 import numpy as np
@@ -6,7 +6,7 @@ from joblib import Parallel, delayed, parallel_config
 
 from src.jeong2020 import usable_recordings
 from src.preprocessing import preprocess_recording
-from src.utils import ROOT, load_config, load_yaml, save_config
+from src.utils import ROOT, load_config, save_config
 
 
 def process(recording, classes, config, folder):
@@ -22,13 +22,12 @@ def process(recording, classes, config, folder):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("config", help="for example configs/preprocessing_ica.yaml")
     parser.add_argument("--jobs", type=int, default=4, help="recordings processed at the same time")
     parser.add_argument("--subjects", type=int, nargs="+", help="only these subjects")
     parser.add_argument("--resume", action="store_true", help="skip the recordings already saved")
     args = parser.parse_args()
 
-    data, config = load_config("data"), load_yaml(args.config)
+    data, config = load_config("data"), load_config("preprocessing")
     folder = ROOT / data["processed_dir"] / config["name"]
     save_config(config, folder)
 

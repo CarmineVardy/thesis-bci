@@ -17,10 +17,10 @@ def load_config(name):
 
 
 def save_config(config, folder):
-    """Create an output folder with a copy of its configuration. Stops if it already contains other values."""
+    """Create an output folder with a copy of the values used. Stops if it was made with other values."""
     path = folder / "config.yaml"
     if path.exists() and load_yaml(path) != config:
         raise SystemExit(f"{folder} was made with other values: change the name in the configuration.")
     folder.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        yaml.safe_dump(config, f, sort_keys=False)
+        yaml.safe_dump(config, f, sort_keys=False, default_flow_style=None)

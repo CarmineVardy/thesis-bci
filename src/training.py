@@ -134,6 +134,7 @@ def run_task(paradigm, condition, recordings, config, folder):
 
 def run_training(config, folder):
     """Train and test on every task and condition. The tables and figures are updated after each one."""
+    torch.backends.cudnn.deterministic = True              # the same configuration gives the same results
     recordings = usable_recordings(config["subjects"])
     recordings = recordings[~recordings.rec_id.isin(config["exclude"])]
     for paradigm in config["paradigms"]:

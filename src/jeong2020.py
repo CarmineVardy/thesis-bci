@@ -48,7 +48,7 @@ def read_recording(recording):
 
 
 def load_trials(recordings, config):
-    """Preprocessed epochs of some recordings, all together. config: one of configs/training_*.yaml.
+    """Preprocessed epochs of some recordings, all together. config: configs/training.yaml.
 
     Returns the signals {name: (trials, channels, time)}, the class of each trial, and a table with the subject,
     the session and the position in the recording of each trial.

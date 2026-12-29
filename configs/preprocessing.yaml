@@ -1,4 +1,5 @@
-# One preprocessing. The epochs go to dataset/Jeong2020/processed/<name>, with a copy of this file.
+# The epochs go to dataset/Jeong2020/processed/<name>, with a copy of these values.
+# For another preprocessing change the values and the name.
 name: ica
 
 epoch: [-1.0, 4.0]          # seconds around the start of the movement
