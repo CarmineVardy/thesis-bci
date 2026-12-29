@@ -2,37 +2,34 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 
-class _SeparableConv(nn.Sequential):
-    def __init__(self, channels, kernel, dilation):
-        super().__init__(nn.Conv1d(channels, channels, kernel, dilation=dilation, padding="same", groups=channels,
-                                   bias=False), nn.Conv1d(channels, channels, 1))
+def separable_conv(channels, kernel, dilation):
+    return nn.Sequential(
+        nn.Conv1d(channels, channels, kernel, dilation=dilation, padding="same", groups=channels, bias=False),
+        nn.Conv1d(channels, channels, 1))
 
 
-class _ResidualBlock(nn.Module):
-    def __init__(self, channels, kernel, dilation, dropout=0.2):
+class ResidualBlock(nn.Module):
+    def __init__(self, channels, kernel, dilation, dropout):
         super().__init__()
-        self.net = nn.Sequential(
-            _SeparableConv(channels, kernel, dilation), nn.BatchNorm1d(channels), nn.Dropout(dropout),
-            _SeparableConv(channels, kernel, dilation), nn.BatchNorm1d(channels), nn.Dropout(dropout))
+        self.layers = nn.Sequential(
+            separable_conv(channels, kernel, dilation), nn.BatchNorm1d(channels), nn.Dropout(dropout),
+            separable_conv(channels, kernel, dilation), nn.BatchNorm1d(channels), nn.Dropout(dropout))
 
     def forward(self, x):
-        return F.relu(x + self.net(x))
+        return F.relu(x + self.layers(x))
 
 
 class EMGEncoder(nn.Module):
-    """Residual dilated TCN: (batch, channels, time) -> (batch, tokens, dim).
+    """Temporal convolutional network, with residual blocks of increasing dilation.
 
-    Convolution to 64 channels, then 3 blocks with dilation 1, 2, 4, then average pooling in time to n_tokens.
+    (batch, channels, time) -> (batch, tokens, dim), with one token every 64 samples.
     """
 
-    def __init__(self, n_channels, n_tokens=31, dim=64, n_blocks=3, kernel=7):
+    def __init__(self, n_channels, dim=64, kernel=7, dilations=(1, 2, 4), dropout=0.2):
         super().__init__()
-        self.dim, self.n_tokens = dim, n_tokens
+        self.dim = dim
         self.input = nn.Conv1d(n_channels, dim, 1)
-        self.blocks = nn.Sequential(*[_ResidualBlock(dim, kernel, 2 ** i) for i in range(n_blocks)])
+        self.blocks = nn.Sequential(*[ResidualBlock(dim, kernel, dilation, dropout) for dilation in dilations])
 
     def forward(self, x):
-        return F.adaptive_avg_pool1d(self.blocks(self.input(x)), self.n_tokens).transpose(1, 2)
-
-    def apply_constraints(self):
-        pass
+        return F.avg_pool1d(self.blocks(self.input(x)), 64).transpose(1, 2)

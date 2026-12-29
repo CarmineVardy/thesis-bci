@@ -1,63 +1,50 @@
-"""Raw recordings -> filtered epochs, one .npz per recording. Recordings already done are skipped.
+"""Filter the usable recordings and save their epochs, as described in configs/preprocessing.yaml.
 
-python -m scripts.preprocess --config configs/preprocessing/ica.yaml --jobs 8
+python -m scripts.preprocess --subjects 2           # quick trial
+python -m scripts.preprocess --jobs 8               # all the recordings, 8 at a time (about 3 GB of memory each)
+python -m scripts.preprocess --jobs 8 --resume      # only the recordings not saved yet
 """
 import argparse
-from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
-import pandas as pd
-from threadpoolctl import threadpool_limits
+from joblib import Parallel, delayed
 
-from src.preprocessing.pipeline import preprocess_recording
-from src.utils.config import ROOT, load_data_config, load_yaml, save_or_check
+from src.jeong2020 import usable_recordings
+from src.preprocessing import preprocess_recording
+from src.utils import ROOT, load_config, save_config
 
 
-def process(rec_id, path, classes, config, output):
-    with threadpool_limits(1):
-        arrays, report = preprocess_recording(path, classes, config)
-    partial = output.with_suffix(".partial.npz")
-    np.savez(partial, **arrays)
-    partial.replace(output)
-    return dict(rec_id=rec_id, **report)
+def process(recording, classes, config, folder):
+    try:
+        epochs, n_removed = preprocess_recording(recording, classes, config)
+    except Exception as error:
+        raise RuntimeError(f"{recording.rec_id} failed") from error        # the message says which recording
+    temporary = folder / f"{recording.rec_id}.tmp.npz"         # an interrupted file never looks complete
+    np.savez(temporary, **epochs)
+    temporary.rename(folder / f"{recording.rec_id}.npz")
+    return f"{recording.rec_id}: {len(epochs['y'])} trials, {n_removed} eye components removed"
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--config", required=True)
-    parser.add_argument("--jobs", type=int, default=4, help="recordings processed in parallel (about 3 GB each)")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--jobs", type=int, default=4, help="recordings processed at the same time")
     parser.add_argument("--subjects", type=int, nargs="+", help="only these subjects")
+    parser.add_argument("--resume", action="store_true", help="skip the recordings already saved")
     args = parser.parse_args()
 
-    data, config = load_data_config(), load_yaml(args.config)
-    recordings_file = ROOT / data["recordings_file"]
-    if not recordings_file.exists():
-        raise SystemExit("Run scripts.check_dataset first.")
-    table = pd.read_csv(recordings_file)
-    table = table[table.usable]
-    if args.subjects:
-        table = table[table.subject.isin(args.subjects)]
+    data, config = load_config("data"), load_config("preprocessing")
+    folder = ROOT / data["processed_dir"] / config["name"]
+    save_config(config, folder)
 
-    output_dir = ROOT / data["processed_dir"] / config["name"]
-    output_dir.mkdir(parents=True, exist_ok=True)
-    save_or_check(config, output_dir / "config.yaml")
-    todo = [r for r in table.itertuples() if not (output_dir / f"{r.rec_id}.npz").exists()]
-    print(f"{len(table)} recordings, {len(todo)} to process -> {output_dir}", flush=True)
+    recordings = [row for _, row in usable_recordings(args.subjects or "all").iterrows()]
+    if args.resume:
+        recordings = [row for row in recordings if not (folder / f"{row.rec_id}.npz").exists()]
+    print(f"{len(recordings)} recordings to process in {folder}", flush=True)
 
-    failed = []
-    with ProcessPoolExecutor(args.jobs) as pool:
-        jobs = {pool.submit(process, r.rec_id, r.path, data["paradigms"][r.paradigm], config,
-                            output_dir / f"{r.rec_id}.npz"): r.rec_id for r in todo}
-        for n, job in enumerate(as_completed(jobs), 1):
-            try:
-                r = job.result()
-                print(f"[{n}/{len(todo)}] {r['rec_id']}: {r['n_trials']} trials, {r['n_dropped']} dropped, "
-                      f"ICA removed {r['ica_removed']}", flush=True)
-            except Exception as error:
-                failed.append(jobs[job])
-                print(f"[{n}/{len(todo)}] {jobs[job]} FAILED: {type(error).__name__}: {error}", flush=True)
-    if failed:
-        raise SystemExit(f"{len(failed)} recordings failed: {failed}")
+    results = Parallel(args.jobs, return_as="generator_unordered")(
+        delayed(process)(row, data["paradigms"][row.paradigm], config, folder) for row in recordings)
+    for number, result in enumerate(results, 1):
+        print(f"[{number}/{len(recordings)}] {result}", flush=True)
 
 
 if __name__ == "__main__":

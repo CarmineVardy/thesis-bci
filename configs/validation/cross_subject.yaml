@@ -1,4 +1,0 @@
-# Leave-one-subject-out.
-name: cross_subject
-n_val_subjects: 3
-seed: 42

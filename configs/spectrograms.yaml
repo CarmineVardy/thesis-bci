@@ -1,0 +1,18 @@
+# Images made by make_spectrograms.py from the preprocessed epochs.
+name: ica                   # folder in dataset/Jeong2020/spectrograms
+processed: ica              # folder in dataset/Jeong2020/processed
+
+# One block for each signal: all its channels, stacked from top to bottom.
+signals:
+  eeg:
+    window: 0.5             # seconds
+    hop: 0.032              # seconds between two columns
+    band: [4.0, 35.0]       # Hz
+    step: 1.0               # Hz between two rows
+    range: [-30.0, 30.0]    # dB of the black and white pixels
+  emg:
+    window: 0.1
+    hop: 0.032
+    band: [20.0, 450.0]
+    step: 5.0
+    range: [-30.0, 50.0]

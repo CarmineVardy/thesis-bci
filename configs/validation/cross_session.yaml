@@ -1,4 +1,0 @@
-# Test on one session, train on the other sessions of the same subject.
-name: cross_session
-val_fraction: 0.2
-seed: 42

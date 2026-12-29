@@ -10,3 +10,11 @@ dependencies:
   - pandas
   - matplotlib
   - mne
+  - python-picard
+  - joblib
+  - pillow
+  - pyyaml
+  - requests
+  - pip:
+      - torch
+      - kagglehub

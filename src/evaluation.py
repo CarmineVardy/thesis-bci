@@ -1,118 +1,74 @@
-"""Evaluation of the trained models: metrics, statistical tests, EMG faults and the sham-EEG control."""
-import hashlib
-import math
-
+"""Results of a training: metrics, tables and figures."""
 import numpy as np
 import pandas as pd
-import torch
-from scipy.stats import wilcoxon
-from sklearn.metrics import accuracy_score, cohen_kappa_score, f1_score
+from matplotlib.figure import Figure
+from sklearn.metrics import accuracy_score, cohen_kappa_score, confusion_matrix, f1_score
+
+from src.utils import load_config
 
 
-# ---------- Metrics ----------
-
-METRICS = ["accuracy", "macro_f1", "kappa"]
-
-
-def classification_metrics(y, predictions):
-    return dict(accuracy=float(accuracy_score(y, predictions)),
-                macro_f1=float(f1_score(y, predictions, average="macro")),
-                kappa=float(cohen_kappa_score(y, predictions)))
+def classification_metrics(true, predicted):
+    return {"accuracy": accuracy_score(true, predicted), "macro_f1": f1_score(true, predicted, average="macro"),
+            "kappa": cohen_kappa_score(true, predicted)}
 
 
-def per_subject(results, columns=METRICS):
-    """Mean over the folds of each session, then over the sessions of each subject."""
-    table = pd.DataFrame(results)
-    return table.groupby(["subject", "session"])[list(columns)].mean().groupby("subject").mean()
+def save_tables(folder):
+    """subjects.csv: averages of each subject, from the worst to the best. summary.csv: averages of the subjects."""
+    task = ["paradigm", "condition", "network"]
+    folds = pd.read_csv(folder / "folds.csv").drop(columns=["session", "fold"])
+    subjects = folds.groupby([*task, "subject"]).mean().reset_index().sort_values([*task, "accuracy"])
+    subjects.to_csv(folder / "subjects.csv", index=False, float_format="%.4f")
+
+    summary = subjects.drop(columns="subject").groupby(task).agg(["mean", "std"])
+    summary.columns = ["_".join(column) for column in summary.columns]
+    summary.to_csv(folder / "summary.csv", float_format="%.4f")
 
 
-def summary(results):
-    table = 100 * per_subject(results)
-    return ", ".join(f"{m} {table[m].mean():.1f} ± {table[m].std():.1f}" for m in METRICS) \
-        + f" (%, mean ± sd over {len(table)} subjects)"
+def plot_confusion(predictions, classes, title, path):
+    """Confusion matrix of each network, as a percentage of the trials of each class."""
+    networks = predictions.network.unique()
+    figure = Figure(figsize=(4.2 * len(networks), 4.6), layout="constrained")
+    for axis, network in zip(figure.subplots(1, len(networks), squeeze=False)[0], networks):
+        rows = predictions[predictions.network == network]
+        matrix = confusion_matrix(rows.true, rows.predicted, labels=classes, normalize="true")
+        axis.imshow(matrix, cmap="Blues", vmin=0, vmax=1)
+        for (i, j), value in np.ndenumerate(matrix):
+            axis.text(j, i, f"{value:.0%}", ha="center", va="center", color="white" if value > 0.5 else "black")
+        axis.set_xticks(range(len(classes)), classes, rotation=45)
+        axis.set_yticks(range(len(classes)), classes)
+        axis.set(title=network, xlabel="predicted", ylabel="true")
+    figure.suptitle(title)
+    figure.savefig(path, dpi=150)
 
 
-# ---------- Paired tests between two models evaluated on the same subjects ----------
-
-def paired_wilcoxon(a, b, alternative="two-sided"):
-    difference = np.round(np.asarray(a) - np.asarray(b), 9)
-    return 1.0 if not difference.any() else float(wilcoxon(difference, alternative=alternative).pvalue)
-
-
-def non_inferiority(a, b, margin):
-    """One-sided test of "a is not worse than b by more than the margin"."""
-    return paired_wilcoxon(np.asarray(a) + margin, b, alternative="greater")
-
-
-def holm(p_values):
-    """Holm correction for multiple comparisons."""
-    p = np.asarray(p_values, float)
-    order, corrected, largest = np.argsort(p), np.empty(len(p)), 0.0
-    for rank, i in enumerate(order):
-        largest = max(largest, min(1.0, (len(p) - rank) * p[i]))
-        corrected[i] = largest
-    return corrected
-
-
-# ---------- Faults applied to the EMG at test time, on models already trained ----------
-
-def white_noise(x, fs, rng, snr_db):
-    noise = torch.from_numpy(rng.standard_normal(x.shape, dtype=np.float32)).to(x.device)
-    return x + noise * 10 ** (-snr_db / 20)
+def plot_curves(history, title, path):
+    """Loss and accuracy of each network on the training and validation trials, averaged over the folds."""
+    networks = history.network.unique()
+    figure = Figure(figsize=(4.2 * len(networks), 6), layout="constrained")
+    axes = figure.subplots(2, len(networks), sharex="col", squeeze=False)
+    for (top, bottom), network in zip(axes.T, networks):
+        epochs = history[history.network == network].groupby("epoch")
+        n_folds = epochs.size()
+        average = epochs.mean(numeric_only=True)[n_folds >= n_folds.max() / 2]      # then most folds have stopped
+        for axis, value in ((top, "loss"), (bottom, "accuracy")):
+            axis.plot(average[f"train_{value}"], color="#257de0", linewidth=2, label="training")
+            axis.plot(average[f"val_{value}"], color="#f47230", linewidth=2, label="validation")
+            axis.set_ylabel(value)
+            axis.grid(color="#e7e7e7", linewidth=0.8)
+            axis.spines[["top", "right"]].set_visible(False)
+        top.set_title(network)
+        bottom.set(xlabel="epoch", ylim=(0, 1))
+    axes[0, 0].legend(frameon=False)
+    figure.suptitle(title)
+    figure.savefig(path, dpi=150)
 
 
-def missing_channels(x, fs, rng, n):
-    x = x.clone()
-    x[:, rng.choice(x.shape[1], n, replace=False)] = 0
-    return x
-
-
-def delay(x, fs, rng, seconds):
-    n = int(round(seconds * fs))
-    return torch.cat([torch.zeros_like(x[..., :n]), x[..., :-n]], dim=-1)
-
-
-def attenuation(x, fs, rng, gain):
-    return x * gain
-
-
-def mains_hum(x, fs, rng, snr_db, frequency=50.0):
-    phase = torch.from_numpy(rng.uniform(0, 2 * math.pi, (*x.shape[:2], 1)).astype(np.float32)).to(x.device)
-    t = torch.arange(x.shape[-1], device=x.device) / fs
-    return x + math.sqrt(2) * 10 ** (-snr_db / 20) * torch.sin(2 * math.pi * frequency * t + phase)
-
-
-CONDITIONS = {
-    "clean": None,
-    "noise_10dB": (white_noise, dict(snr_db=10)),
-    "noise_0dB": (white_noise, dict(snr_db=0)),
-    "noise_-10dB": (white_noise, dict(snr_db=-10)),
-    "missing_2ch": (missing_channels, dict(n=2)),
-    "missing_4ch": (missing_channels, dict(n=4)),
-    "delay_100ms": (delay, dict(seconds=0.1)),
-    "delay_200ms": (delay, dict(seconds=0.2)),
-    "gain_0.5": (attenuation, dict(gain=0.5)),
-    "gain_0.25": (attenuation, dict(gain=0.25)),
-    "emg_absent": (attenuation, dict(gain=0.0)),
-    "hum_0dB": (mains_hum, dict(snr_db=0)),
-}
-
-
-def apply_condition(x, fs, name, seed):
-    """x: z-scored EMG (trials, channels, time). The same seed gives the same fault to every model."""
-    if CONDITIONS[name] is None:
-        return x
-    fault, options = CONDITIONS[name]
-    return fault(x, fs, np.random.default_rng(seed), **options)
-
-
-# ---------- Control: is the gain of the fusion really due to the EEG? ----------
-
-def shuffle_within_parts(rows, seed, name):
-    """Sham signal: each trial receives the signal of another trial of the same part (train, val or test).
-
-    The signal keeps the same statistics but says nothing about its trial. If the fusion improves as much with the
-    sham EEG as with the real one, the gain comes from the training recipe and not from the EEG.
-    """
-    offset = int(hashlib.sha1(name.encode()).hexdigest()[:8], 16)
-    return np.random.default_rng([seed, offset]).permutation(rows)
+def save_report(folder):
+    """Tables and figures of a training, from the files written after each subject."""
+    save_tables(folder)
+    predictions, history = pd.read_csv(folder / "predictions.csv"), pd.read_csv(folder / "history.csv")
+    for (paradigm, condition), rows in predictions.groupby(["paradigm", "condition"]):
+        classes = list(load_config("data")["paradigms"][paradigm].values())
+        plot_confusion(rows, classes, f"{paradigm}, {condition}", folder / f"confusion_{paradigm}_{condition}.png")
+    for (paradigm, condition), rows in history.groupby(["paradigm", "condition"]):
+        plot_curves(rows, f"{paradigm}, {condition}", folder / f"curves_{paradigm}_{condition}.png")
