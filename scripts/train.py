@@ -1,4 +1,4 @@
-"""Train and test the networks described in configs/training.yaml."""
+"""Train and test the networks described in one of configs/training_*.yaml."""
 import argparse
 import shutil
 from datetime import datetime
@@ -12,14 +12,16 @@ from src.utils import ROOT, load_config, load_yaml, save_config
 
 def main():
     parser = argparse.ArgumentParser()
+    training = parser.add_mutually_exclusive_group(required=True)
+    training.add_argument("config", nargs="?", help="for example configs/training_tcn_ica.yaml")
+    training.add_argument("--resume", type=Path, help="folder of the interrupted training")
     parser.add_argument("--subjects", type=int, nargs="+", help="only these subjects")
-    parser.add_argument("--resume", type=Path, help="folder of the interrupted training")
     args = parser.parse_args()
 
     if args.resume:
         folder, config = args.resume, load_yaml(args.resume / "config.yaml")
     else:
-        config = load_config("training")
+        config = load_yaml(args.config)
         config["subjects"] = args.subjects or config["subjects"]
         folder = ROOT / "results" / f"{datetime.now():%Y-%m-%d_%H-%M}_{config['name']}"
         save_config(config, folder)

@@ -1,8 +1,8 @@
 # One training. The results go to results/<date>_<name>, with a copy of this file.
-name: eeg_emg_tcn
+name: tcn_no_ica
 
 # Data
-processed: ica                            # folder in dataset/Jeong2020/processed
+processed: no_ica                         # folder in dataset/Jeong2020/processed
 paradigms: [reaching, multigrasp, twist]
 conditions: [realMove, MI]
 subjects: all                             # or a list, as [2, 3, 5]

@@ -2,7 +2,7 @@
 
 An encoder turns a signal (batch, channels, time) into tokens (batch, tokens, dim), one every 64 ms for both signals.
 A fusion module turns the tokens of the two signals into the class scores.
-To add one, write its class and its name in ENCODERS or FUSIONS: that name can then be used in configs/training.yaml.
+To add one, write its class and its name in ENCODERS or FUSIONS: that name can then be used in the training files.
 """
 import torch
 import torch.nn as nn

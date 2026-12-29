@@ -71,7 +71,8 @@ def load_signals(recording, config):
 def preprocess_recording(recording, classes, config):
     """Epochs of one recording, and number of eye components removed.
 
-    recording: row of recordings.csv. classes: {marker code: class} of the task. config: configs/preprocessing.yaml.
+    recording: row of recordings.csv. classes: {marker code: class} of the task.
+    config: one of configs/preprocessing_*.yaml.
     The epochs are the signals (trials, channels, time) and the class "y" of each trial.
     """
     signals, eeg_channels, markers = load_signals(recording, config)

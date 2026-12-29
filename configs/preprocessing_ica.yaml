@@ -1,5 +1,4 @@
-# Each name is a separate folder in dataset/Jeong2020/processed.
-# Change it together with the values, to keep the previous version.
+# One preprocessing. The epochs go to dataset/Jeong2020/processed/<name>, with a copy of this file.
 name: ica
 
 epoch: [-1.0, 4.0]          # seconds around the start of the movement
