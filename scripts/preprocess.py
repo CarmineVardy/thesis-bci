@@ -1,9 +1,4 @@
-"""Filter the usable recordings and save their epochs, as described in configs/preprocessing.yaml.
-
-python -m scripts.preprocess --subjects 2           # quick trial
-python -m scripts.preprocess --jobs 8               # all the recordings, 8 at a time (about 3 GB of memory each)
-python -m scripts.preprocess --jobs 8 --resume      # only the recordings not saved yet
-"""
+"""Filter the usable recordings and save their epochs, as described in configs/preprocessing.yaml."""
 import argparse
 
 import numpy as np

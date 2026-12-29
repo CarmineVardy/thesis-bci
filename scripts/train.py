@@ -1,9 +1,4 @@
-"""Train and test the networks described in configs/training.yaml.
-
-python -m scripts.train --subjects 2                  # quick trial
-python -m scripts.train
-python -m scripts.train --resume results/<folder>     # continue an interrupted training
-"""
+"""Train and test the networks described in configs/training.yaml."""
 import argparse
 import shutil
 from datetime import datetime

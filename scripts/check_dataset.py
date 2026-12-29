@@ -1,7 +1,4 @@
-"""List the raw recordings and mark the usable ones.
-
-python -m scripts.check_dataset
-"""
+"""List the raw recordings and mark the usable ones."""
 import hashlib
 
 from src.jeong2020 import find_recordings

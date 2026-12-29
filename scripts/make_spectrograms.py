@@ -2,9 +2,6 @@
 
 There is one image per trial and signal, with all the channels stacked from top to bottom:
 dataset/Jeong2020/spectrograms/<name>/<signal>/<recording>/<trial>_<class>.png
-
-python -m scripts.make_spectrograms --subjects 2    # quick trial
-python -m scripts.make_spectrograms --jobs 8        # all the recordings, 8 at a time
 """
 import argparse
 
