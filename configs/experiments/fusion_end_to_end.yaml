@@ -1,0 +1,15 @@
+# Static fusion (concatenation) trained from random weights, without stages.
+name: fusion_end_to_end
+data:
+  processed: ica
+  paradigm: multigrasp
+  conditions: [realMove]
+  inputs: [eeg, emg]
+  window: [0.0, 2.0]
+model:
+  name: fusion
+  fusion: concat
+training:
+  loss: {name: classification}
+  fit: {lr: 0.001, batch_size: 32, max_epochs: 150, patience: 30}
+save_weights: true

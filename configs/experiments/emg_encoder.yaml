@@ -1,0 +1,14 @@
+# EMG alone: the reference every fusion must beat.
+name: emg_encoder
+data:
+  processed: ica                # folder of dataset/processed
+  paradigm: multigrasp          # reaching, multigrasp or twist
+  conditions: [realMove]        # realMove, MI or both
+  inputs: [emg]
+  window: [0.0, 2.0]            # seconds from the movement onset
+model:
+  name: emg_encoder
+training:
+  loss: {name: classification}
+  fit: {lr: 0.001, batch_size: 32, max_epochs: 150, patience: 30}
+save_weights: true

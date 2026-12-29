@@ -1,5 +1,5 @@
 dataset/
-external/
+references/
 
 .vscode/*
 !.vscode/settings.json

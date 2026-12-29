@@ -1,0 +1,29 @@
+# Dataset description, shared by every script.
+raw_dir: dataset/Jeong2020/RawData
+processed_dir: dataset/Jeong2020/processed
+recordings_file: dataset/Jeong2020/processed/recordings.csv 
+
+# Marker code -> class. The class index is the position in the list.
+paradigms:
+  reaching:
+    - ["S 11", Forward]
+    - ["S 21", Backward]
+    - ["S 31", Left]
+    - ["S 41", Right]
+    - ["S 51", Up]
+    - ["S 61", Down]
+  multigrasp:
+    - ["S 11", Cup]
+    - ["S 21", Ball]
+    - ["S 61", Card]
+  twist:
+    - ["S 91", Pronation]
+    - ["S101", Supination]
+
+# Subjects never loaded for training or evaluation during development.
+# Use [] to work on all 25 subjects.
+exclude_subjects: []
+#exclude_subjects: [1, 6, 11, 16, 21]
+
+channel_groups:
+  motor: [FC5, FC3, FC1, FC2, FC4, FC6, C5, C3, C1, Cz, C2, C4, C6, CP5, CP3, CP1, CPz, CP2, CP4, CP6]

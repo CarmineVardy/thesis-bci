@@ -1,0 +1,18 @@
+# Control of fusion_tcn: same training, but the EEG carries no information about the trial.
+name: fusion_tcn_sham
+data:
+  processed: ica
+  paradigm: multigrasp
+  conditions: [realMove]
+  inputs: [eeg, emg]            # order required by the fusion model; [eog, emg] for the ocular control
+  window: [0.0, 2.0]
+  sham: [eeg]                   # each trial gets the EEG of another trial
+model:
+  name: fusion
+  fusion: tcn
+training:
+  pretrain: {lr: 0.001, batch_size: 32, max_epochs: 150, patience: 30}
+  loss: {name: fusion, aux_weight: 0.3, modality_dropout: 0.25}
+  fit: {lr: 0.001, encoder_lr: 0.0001, batch_size: 32, max_epochs: 60, patience: 15}
+  emg_augmentation: false       # true: train also with noisy, missing or attenuated EMG
+save_weights: true

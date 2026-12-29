@@ -1,0 +1,5 @@
+# Stratified k-fold inside each session of each subject.
+name: within_session
+n_folds: 5
+val_fraction: 0.2     # taken from the training folds, only for early stopping
+seed: 42

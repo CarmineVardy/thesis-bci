@@ -1,0 +1,18 @@
+# EEG + EMG, staged training: encoders trained alone, then fused with a low learning rate on the encoders.
+# Other fusion modules: --set name=fusion_gating model.fusion=gating   (concat, cross_attention, bottleneck)
+name: fusion_tcn
+data:
+  processed: ica
+  paradigm: multigrasp
+  conditions: [realMove]
+  inputs: [eeg, emg]            # order required by the fusion model; [eog, emg] for the ocular control
+  window: [0.0, 2.0]
+model:
+  name: fusion
+  fusion: tcn
+training:
+  pretrain: {lr: 0.001, batch_size: 32, max_epochs: 150, patience: 30}
+  loss: {name: fusion, aux_weight: 0.3, modality_dropout: 0.25}
+  fit: {lr: 0.001, encoder_lr: 0.0001, batch_size: 32, max_epochs: 60, patience: 15}
+  emg_augmentation: false       # true: train also with noisy, missing or attenuated EMG
+save_weights: true

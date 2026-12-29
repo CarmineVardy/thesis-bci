@@ -12,9 +12,6 @@ DATASET_DIR = ROOT / "dataset"
 
 JEONG_URL = "https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/live/pub/10.5524/100001_101000/100788/"
 JEONG_FILES = [
-    "EOG_ConvertedData.tar.gz",
-    "EMG_ConvertedData.tar.gz",
-    "EEG_ConvertedData.tar.gz",
     "RawData.tar.gz",
 ]
 
@@ -36,7 +33,11 @@ def download_and_extract_tar(url, dest):
         with tarfile.open(fileobj=response.raw, mode="r|gz") as tar:
             tar.extractall(partial, filter="data")
 
-    partial.rename(dest)
+
+    inner = partial / dest.name
+    source = inner if inner.is_dir() else partial
+    source.rename(dest)
+    shutil.rmtree(partial, ignore_errors=True)
 
 
 def download_jeong2020():
@@ -53,8 +54,8 @@ def download_jeong2020():
 
 
 def download_eegheal():
-    out = DATASET_DIR / "EEGHeal"
-
+    out = DATASET_DIR / "EEGHeal" / "RawData"
+    
     if out.exists():
         log("[EEGHeal] Already downloaded")
         return
@@ -65,6 +66,7 @@ def download_eegheal():
 
     log("[EEGHeal] Downloading ...")
     path = Path(kagglehub.dataset_download(EEGHEAL_HANDLE))
+    out.parent.mkdir(parents=True, exist_ok=True)
     path.rename(out)
     shutil.rmtree(cache, ignore_errors=True)
     log("[EEGHeal] Done")
