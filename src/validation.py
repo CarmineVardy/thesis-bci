@@ -34,7 +34,12 @@ PROTOCOLS = {"within_session": within_session, "cross_session": cross_session, "
 
 def make_folds(trials, y, subject, config):
     """Session tested and rows of the training, validation and test trials, for each fold that tests a subject."""
+    options = {"test_size": config["val_fraction"], "random_state": config["seed"]}
     for session, train, test in PROTOCOLS[config["protocol"]](trials, y, subject, config):
-        train, val = train_test_split(train, test_size=config["val_fraction"], stratify=y[train],
-                                      random_state=config["seed"])
+        if config["protocol"] == "cross_subject":               # the validation is on new subjects too, as the test
+            subjects = trials.subject[train]
+            held_out = subjects.isin(train_test_split(subjects.unique(), **options)[1])
+            train, val = train[~held_out], train[held_out]
+        else:
+            train, val = train_test_split(train, stratify=y[train], **options)
         yield session, {"train": train, "val": val, "test": test}

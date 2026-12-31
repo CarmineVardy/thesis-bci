@@ -2,6 +2,7 @@
 import copy
 import time
 
+import numpy as np
 import pandas as pd
 import torch
 import torch.nn.functional as F
@@ -12,6 +13,15 @@ from src.jeong2020 import load_trials, usable_recordings
 from src.models.fusion_net import ENCODERS, EncoderNet, FusionNet
 from src.utils import load_config
 from src.validation import make_folds
+
+
+def shuffle_trials(trials, seed):
+    """For each trial, the row of another trial of the same recording."""
+    random, other = np.random.default_rng(seed), np.arange(len(trials))
+    for rows in trials.groupby(["subject", "session"]).indices.values():
+        order = random.permutation(rows)
+        other[order] = np.roll(order, 1)
+    return other
 
 
 def normalize(x, fold, device):
@@ -107,6 +117,8 @@ def run_subject(subject, recordings, paradigm, condition, config):
     if config["protocol"] != "cross_subject":
         recordings = recordings[recordings.subject == subject]
     x, y, trials = load_trials(recordings, config)
+    for name in config["shuffled"]:                             # a control: this signal says nothing about the class
+        x[name] = x[name][shuffle_trials(trials, config["seed"])]
 
     for number, (session, fold) in enumerate(make_folds(trials, y, subject, config), 1):
         true = y[fold["test"]]

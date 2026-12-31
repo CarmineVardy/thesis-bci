@@ -1,9 +1,9 @@
 # The results go to results/<date>_<name>, with a copy of these values.
 # For another training change the values and the name.
-name: base_no_ica
+name: eyes
 
 # Data
-processed: no_ica                            # folder in dataset/Jeong2020/processed
+processed: ica                            # folder in dataset/Jeong2020/processed
 paradigms: [reaching, multigrasp, twist]
 conditions: [realMove, MI]
 subjects: all                             # or a list, as [2, 3, 5]
@@ -13,15 +13,16 @@ eeg_channels: all                         # or a list, as [FC3, C3, CP3, Cz]
 
 # Signals to use (eeg, emg, or eog for the eyes) and their encoders. With two signals there are also the fusions.
 signals:
-  eeg: EEGEncoder
+  eog: EEGEncoder
   emg: EMGEncoder
+shuffled: []                              # control: each trial gets this signal from another trial, as [eeg]
 
 # Fusions to compare: each one is a separate network. The two signals are joined:
 #   early                                 before the encoder, as channels of one signal
 #   concat, gating                        after the encoders, as features averaged over time
 #   tcn, cross_attention, bottleneck      after the encoders, as sequences of features
 #   late                                  after the classifiers, as average of the two decisions
-fusions: [early, tcn, late]
+fusions: [tcn]
 pretrain: true                            # each encoder learns alone before the fusions
 
 # Validation

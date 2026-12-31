@@ -47,17 +47,19 @@ def plot_confusion(predictions, classes, title, path):
 
 
 def plot_curves(history, title, path):
-    """Loss and accuracy of each network on the training and validation trials, averaged over the folds."""
+    """Loss and accuracy of each network on the training and validation trials, averaged over the folds.
+
+    A fold that has already stopped keeps its last value, so that every point is the average of all the folds.
+    """
     networks = history.network.unique()
+    history = history.set_index(["network", "subject", "session", "fold", "epoch"]).sort_index()
     figure = Figure(figsize=(8.4, 2.6 * len(networks)), layout="constrained")
     axes = figure.subplots(len(networks), 2, squeeze=False)
     for (left, right), network in zip(axes, networks):
-        epochs = history[history.network == network].groupby("epoch")
-        n_folds = epochs.size()
-        average = epochs.mean(numeric_only=True)[n_folds >= n_folds.max() / 2]      # then most folds have stopped
         for axis, value in ((left, "loss"), (right, "accuracy")):
-            axis.plot(average[f"train_{value}"], color="#257de0", linewidth=2, label="training")
-            axis.plot(average[f"val_{value}"], color="#f47230", linewidth=2, label="validation")
+            for part, label, color in (("train", "training", "#257de0"), ("val", "validation", "#f47230")):
+                folds = history.loc[network, f"{part}_{value}"].unstack("epoch").ffill(axis=1)
+                axis.plot(folds.mean(), color=color, linewidth=2, label=label)
             axis.set(title=network, xlabel="epoch", ylabel=value)
             axis.grid(color="#e7e7e7", linewidth=0.8)
             axis.spines[["top", "right"]].set_visible(False)
