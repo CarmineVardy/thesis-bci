@@ -12,6 +12,7 @@ from src.utils import ROOT, load_config, load_yaml, save_config
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--jobs", type=int, default=1, help="subjects trained at the same time on the GPU")
     parser.add_argument("--subjects", type=int, nargs="+", help="only these subjects")
     parser.add_argument("--resume", type=Path, help="folder of the interrupted training")
     args = parser.parse_args()
@@ -27,7 +28,7 @@ def main():
                     folder / "preprocessing.yaml")
 
     print(f"Results in {folder}", flush=True)
-    run_training(config, folder)
+    run_training(config, folder, args.jobs)
     summary = pd.read_csv(folder / "summary.csv")
     print("\n" + summary[["paradigm", "condition", "network", "accuracy_mean", "accuracy_std", "macro_f1_mean",
                           "kappa_mean"]].to_string(index=False))

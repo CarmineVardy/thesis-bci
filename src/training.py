@@ -5,6 +5,7 @@ import time
 import pandas as pd
 import torch
 import torch.nn.functional as F
+from joblib import Parallel, delayed, parallel_config
 
 from src.evaluation import classification_metrics, save_report
 from src.jeong2020 import load_trials, usable_recordings
@@ -66,79 +67,90 @@ def fit(network, x, y, encoder_lr, config):
 
 
 def run_fold(x, y, fold, n_classes, config):
-    """Train and test the networks on one fold: each signal alone, then the fusion of the encoders just trained.
+    """Train and test the networks on one fold: each signal alone, then the fusions of the encoders just trained.
 
+    Every network starts from the same seed. Every fusion starts from a copy of the same encoders, except the early
+    one: it joins the signals before the encoder, so it has its own.
     Returns {network: (history, best epoch, predicted classes)}.
     """
-    torch.manual_seed(config["seed"])
-    device, n_channels = config["device"], [signal.shape[1] for signal in x.values()]
+    device = config["device"]
     inputs = {name: normalize(signal, fold, device) for name, signal in x.items()}
     classes = {part: torch.from_numpy(y[rows]).to(device) for part, rows in fold.items()}
 
-    encoders = [ENCODERS[encoder](n) for encoder, n in zip(config["signals"].values(), n_channels)]
-    networks = {}
-    if len(x) == 1 or config["pretrain"]:
-        networks = {name: EncoderNet(encoder, n_classes) for name, encoder in zip(x, encoders)}
-    if len(x) > 1:
-        networks["fusion"] = FusionNet(encoders, config["fusion"], n_channels, n_classes)
-
-    results = {}
-    for name, network in networks.items():
-        signals = list(x) if name == "fusion" else [name]
+    def train_and_test(network, signals, encoder_lr):
         parts = {part: [inputs[signal][part] for signal in signals] for part in fold}
-        encoder_lr = config["encoder_lr"] if name == "fusion" and config["pretrain"] else config["lr"]
         history, best = fit(network.to(device), parts, classes, encoder_lr, config)
-        results[name] = history, best, predict(network, parts["test"]).argmax(1).cpu().numpy()
+        return history, best, predict(network, parts["test"]).argmax(1).cpu().numpy()
+
+    encoders, results = [], {}
+    for name, signal in x.items():
+        torch.manual_seed(config["seed"])
+        encoders.append(ENCODERS[config["signals"][name]](signal.shape[1]))
+        if len(x) == 1 or config["pretrain"]:
+            results[name] = train_and_test(EncoderNet(encoders[-1], n_classes), [name], config["lr"])
+    for fusion in config["fusions"] if len(x) > 1 else []:
+        torch.manual_seed(config["seed"])
+        n_channels = [signal.shape[1] for signal in x.values()]
+        network = FusionNet(copy.deepcopy(encoders), fusion, n_channels, n_classes)
+        results[fusion] = train_and_test(network, list(x), config["encoder_lr"] if config["pretrain"] else config["lr"])
     return results
 
 
-def run_subject(x, y, trials, subject, task, classes, config):
-    """All the folds of a subject. Returns the new rows of history.csv, predictions.csv and folds.csv."""
-    history, predictions, folds = [], [], []
+def run_subject(subject, recordings, paradigm, condition, config):
+    """All the folds of a subject on one task.
+
+    Returns the subject, the new rows of history.csv, predictions.csv and folds.csv, and the seconds needed.
+    """
+    torch.backends.cudnn.deterministic = True                   # the same configuration gives the same results
+    start, history, predictions, folds = time.time(), [], [], []
+    classes = list(load_config("data")["paradigms"][paradigm].values())
+    if config["protocol"] != "cross_subject":
+        recordings = recordings[recordings.subject == subject]
+    x, y, trials = load_trials(recordings, config)
+
     for number, (session, fold) in enumerate(make_folds(trials, y, subject, config), 1):
         true = y[fold["test"]]
         for network, (epochs, best, predicted) in run_fold(x, y, fold, len(classes), config).items():
-            row = {**task, "network": network, "subject": subject, "session": session, "fold": number}
+            row = {"paradigm": paradigm, "condition": condition, "network": network, "subject": subject,
+                   "session": session, "fold": number}
             history += [{**row, **epoch} for epoch in epochs]
             predictions += [{**row, "trial": trial, "true": classes[a], "predicted": classes[b]}
                             for trial, a, b in zip(trials.trial[fold["test"]], true, predicted)]
             folds.append({**row, **classification_metrics(true, predicted), "train_accuracy": best["train_accuracy"],
                           "val_accuracy": best["val_accuracy"], "best_epoch": best["epoch"]})
-    return {"history": pd.DataFrame(history), "predictions": pd.DataFrame(predictions), "folds": pd.DataFrame(folds)}
+    tables = {"history": pd.DataFrame(history), "predictions": pd.DataFrame(predictions), "folds": pd.DataFrame(folds)}
+    return subject, tables, time.time() - start
 
 
-def run_task(paradigm, condition, recordings, config, folder):
-    """All the subjects on one task and condition. Each subject is saved as soon as it is ready."""
-    classes = list(load_config("data")["paradigms"][paradigm].values())
-    x, y, trials = load_trials(recordings, config)
-    print(f"\n{paradigm} {condition}: {len(y)} trials, {trials.subject.nunique()} subjects", flush=True)
-
-    done = []                                                   # subjects of a resumed training
-    if (folder / "folds.csv").exists():
+def run_task(paradigm, condition, recordings, config, folder, jobs):
+    """All the subjects on one task. Each subject is saved as soon as it is ready."""
+    subjects = list(recordings.subject.unique())
+    print(f"\n{paradigm} {condition}: {len(subjects)} subjects, {len(recordings)} recordings", flush=True)
+    if (folder / "folds.csv").exists():                         # subjects of a resumed training
         folds = pd.read_csv(folder / "folds.csv")
-        done = folds.subject[(folds.paradigm == paradigm) & (folds.condition == condition)].unique()
+        done = set(folds.subject[(folds.paradigm == paradigm) & (folds.condition == condition)])
+        subjects = [subject for subject in subjects if subject not in done]
+        if done:
+            print(f"{len(done)} subjects already done", flush=True)
 
-    for subject in trials.subject.unique():
-        if subject in done:
-            print(f"subject {subject:2d}: already done", flush=True)
-            continue
-        start = time.time()
-        tables = run_subject(x, y, trials, subject, {"paradigm": paradigm, "condition": condition}, classes, config)
+    with parallel_config("loky", inner_max_num_threads=1):                 # each subject uses one core
+        results = Parallel(jobs, return_as="generator_unordered")(
+            delayed(run_subject)(subject, recordings, paradigm, condition, config) for subject in subjects)
+    for subject, tables, seconds in results:
         for name, table in tables.items():
             path = folder / f"{name}.csv"
             table.to_csv(path, mode="a", header=not path.exists(), index=False, float_format="%.4f")
-        accuracy = tables["folds"].groupby("network").accuracy.mean()
+        accuracy = tables["folds"].groupby("network", sort=False).accuracy.mean()
         print(f"subject {subject:2d}: " + "  ".join(f"{name} {value:.1%}" for name, value in accuracy.items())
-              + f"  ({time.time() - start:.0f} s)", flush=True)
+              + f"  ({seconds:.0f} s)", flush=True)
 
 
-def run_training(config, folder):
-    """Train and test on every task and condition. The tables and figures are updated after each one."""
-    torch.backends.cudnn.deterministic = True              # the same configuration gives the same results
+def run_training(config, folder, jobs):
+    """Train and test on every task. The tables and figures are updated after each one."""
     recordings = usable_recordings(config["subjects"])
     recordings = recordings[~recordings.rec_id.isin(config["exclude"])]
-    for paradigm in config["paradigms"]:
-        for condition in config["conditions"]:
+    for condition in config["conditions"]:
+        for paradigm in config["paradigms"]:
             selected = recordings[(recordings.paradigm == paradigm) & (recordings.condition == condition)]
-            run_task(paradigm, condition, selected, config, folder)
+            run_task(paradigm, condition, selected, config, folder, jobs)
             save_report(folder)

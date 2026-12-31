@@ -1,6 +1,6 @@
 # The epochs go to dataset/Jeong2020/processed/<name>, with a copy of these values.
 # For another preprocessing change the values and the name.
-name: ica
+name: no_ica
 
 epoch: [-1.0, 4.0]          # seconds around the start of the movement
 mains: 60                   # Hz, removed with its harmonics
@@ -14,7 +14,7 @@ emg:
   fs: 1000
   band: [20.0, 450.0]
 
-remove_eye_movements: true  # from the EEG, with the ICA
+remove_eye_movements: false  # from the EEG, with the ICA
 ica:
   n_components: 30
   threshold: 0.3            # components more correlated than this with the EOG are removed

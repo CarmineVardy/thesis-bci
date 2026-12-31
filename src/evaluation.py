@@ -16,10 +16,10 @@ def save_tables(folder):
     """subjects.csv: averages of each subject, from the worst to the best. summary.csv: averages of the subjects."""
     task = ["paradigm", "condition", "network"]
     folds = pd.read_csv(folder / "folds.csv").drop(columns=["session", "fold"])
-    subjects = folds.groupby([*task, "subject"]).mean().reset_index().sort_values([*task, "accuracy"])
-    subjects.to_csv(folder / "subjects.csv", index=False, float_format="%.4f")
+    subjects = folds.groupby([*task, "subject"], sort=False).mean().reset_index()
+    subjects.sort_values([*task, "accuracy"]).to_csv(folder / "subjects.csv", index=False, float_format="%.4f")
 
-    summary = subjects.drop(columns="subject").groupby(task).agg(["mean", "std"])
+    summary = subjects.drop(columns="subject").groupby(task, sort=False).agg(["mean", "std"])
     summary.columns = ["_".join(column) for column in summary.columns]
     summary.to_csv(folder / "summary.csv", float_format="%.4f")
 
@@ -27,8 +27,13 @@ def save_tables(folder):
 def plot_confusion(predictions, classes, title, path):
     """Confusion matrix of each network, as a percentage of the trials of each class."""
     networks = predictions.network.unique()
-    figure = Figure(figsize=(4.2 * len(networks), 4.6), layout="constrained")
-    for axis, network in zip(figure.subplots(1, len(networks), squeeze=False)[0], networks):
+    n_columns = min(3, len(networks))
+    n_rows = -(-len(networks) // n_columns)
+    figure = Figure(figsize=(4.2 * n_columns, 4.4 * n_rows), layout="constrained")
+    axes = figure.subplots(n_rows, n_columns, squeeze=False).flat
+    for axis in axes[len(networks):]:
+        axis.remove()
+    for axis, network in zip(axes, networks):
         rows = predictions[predictions.network == network]
         matrix = confusion_matrix(rows.true, rows.predicted, labels=classes, normalize="true")
         axis.imshow(matrix, cmap="Blues", vmin=0, vmax=1)
@@ -44,20 +49,19 @@ def plot_confusion(predictions, classes, title, path):
 def plot_curves(history, title, path):
     """Loss and accuracy of each network on the training and validation trials, averaged over the folds."""
     networks = history.network.unique()
-    figure = Figure(figsize=(4.2 * len(networks), 6), layout="constrained")
-    axes = figure.subplots(2, len(networks), sharex="col", squeeze=False)
-    for (top, bottom), network in zip(axes.T, networks):
+    figure = Figure(figsize=(8.4, 2.6 * len(networks)), layout="constrained")
+    axes = figure.subplots(len(networks), 2, squeeze=False)
+    for (left, right), network in zip(axes, networks):
         epochs = history[history.network == network].groupby("epoch")
         n_folds = epochs.size()
         average = epochs.mean(numeric_only=True)[n_folds >= n_folds.max() / 2]      # then most folds have stopped
-        for axis, value in ((top, "loss"), (bottom, "accuracy")):
+        for axis, value in ((left, "loss"), (right, "accuracy")):
             axis.plot(average[f"train_{value}"], color="#257de0", linewidth=2, label="training")
             axis.plot(average[f"val_{value}"], color="#f47230", linewidth=2, label="validation")
-            axis.set_ylabel(value)
+            axis.set(title=network, xlabel="epoch", ylabel=value)
             axis.grid(color="#e7e7e7", linewidth=0.8)
             axis.spines[["top", "right"]].set_visible(False)
-        top.set_title(network)
-        bottom.set(xlabel="epoch", ylim=(0, 1))
+        right.set_ylim(0, 1)
     axes[0, 0].legend(frameon=False)
     figure.suptitle(title)
     figure.savefig(path, dpi=150)

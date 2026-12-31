@@ -9,7 +9,7 @@ dependencies:
   - scikit-learn
   - pandas
   - matplotlib
-  - mne
+  - mne>=1.5
   - python-picard
   - joblib
   - pillow
