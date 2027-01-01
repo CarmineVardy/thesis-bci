@@ -1,0 +1,12 @@
+name: ica
+epoch: [-1.0, 4.0]
+mains: 60
+eeg:
+  fs: 250
+  band: [0.5, 45.0]
+  final_band: [4.0, 40.0]
+emg:
+  fs: 1000
+  band: [20.0, 450.0]
+remove_eye_movements: true
+ica: {n_components: 30, threshold: 0.3, max_removed: 4}

@@ -1,6 +1,6 @@
 # The results go to results/<date>_<name>, with a copy of these values.
 # For another training change the values and the name.
-name: eyes
+name: shuffled_eeg
 
 # Data
 processed: ica                            # folder in dataset/Jeong2020/processed
@@ -13,9 +13,9 @@ eeg_channels: all                         # or a list, as [FC3, C3, CP3, Cz]
 
 # Signals to use (eeg, emg, or eog for the eyes) and their encoders. With two signals there are also the fusions.
 signals:
-  eog: EEGEncoder
+  eeg: EEGEncoder
   emg: EMGEncoder
-shuffled: []                              # control: each trial gets this signal from another trial, as [eeg]
+shuffled: [eeg]                              # control: each trial gets this signal from another trial, as [eeg]
 
 # Fusions to compare: each one is a separate network. The two signals are joined:
 #   early                                 before the encoder, as channels of one signal
