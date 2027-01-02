@@ -1,0 +1,196 @@
+nohup: ignoring input
+Results in /user/cvardaro/thesis-bci/results/2026-12-30_11-09_base_ica
+
+reaching realMove: 25 subjects, 75 recordings
+subject  3: eeg 20.4%  emg 79.6%  early 57.6%  tcn 81.8%  late 79.4%  (6298 s)
+subject  4: eeg 20.7%  emg 75.3%  early 57.9%  tcn 79.0%  late 74.9%  (6328 s)
+subject  2: eeg 21.2%  emg 72.8%  early 44.8%  tcn 77.3%  late 73.7%  (6445 s)
+subject  5: eeg 19.8%  emg 75.3%  early 62.3%  tcn 75.9%  late 73.0%  (6471 s)
+subject  1: eeg 23.3%  emg 88.2%  early 75.0%  tcn 89.1%  late 88.0%  (6845 s)
+subject  6: eeg 18.3%  emg 94.6%  early 76.2%  tcn 95.2%  late 95.3%  (7379 s)
+subject  9: eeg 16.9%  emg 65.4%  early 52.6%  tcn 66.3%  late 65.7%  (5483 s)
+subject  7: eeg 18.7%  emg 85.7%  early 69.3%  tcn 83.6%  late 83.7%  (6099 s)
+subject  8: eeg 19.2%  emg 85.9%  early 67.4%  tcn 87.9%  late 86.4%  (6849 s)
+subject 10: eeg 18.8%  emg 85.1%  early 72.0%  tcn 84.8%  late 83.7%  (7013 s)
+subject 11: eeg 25.6%  emg 95.7%  early 80.3%  tcn 96.2%  late 95.6%  (7474 s)
+subject 12: eeg 18.7%  emg 92.6%  early 73.7%  tcn 92.1%  late 91.2%  (6948 s)
+subject 14: eeg 19.3%  emg 72.3%  early 48.9%  tcn 71.6%  late 69.8%  (6184 s)
+subject 15: eeg 21.4%  emg 85.6%  early 68.8%  tcn 84.8%  late 83.6%  (6428 s)
+subject 13: eeg 23.6%  emg 97.9%  early 83.7%  tcn 98.6%  late 97.3%  (7727 s)
+subject 16: eeg 22.0%  emg 86.9%  early 65.4%  tcn 85.4%  late 85.7%  (6875 s)
+subject 17: eeg 20.3%  emg 89.0%  early 75.9%  tcn 88.3%  late 87.0%  (7013 s)
+subject 18: eeg 21.0%  emg 93.7%  early 69.2%  tcn 95.0%  late 95.3%  (7292 s)
+subject 20: eeg 24.4%  emg 85.4%  early 59.0%  tcn 88.0%  late 85.9%  (6565 s)
+subject 21: eeg 36.7%  emg 91.6%  early 69.7%  tcn 89.9%  late 90.8%  (7335 s)
+subject 19: eeg 24.6%  emg 99.0%  early 82.1%  tcn 99.6%  late 99.1%  (8437 s)
+subject 22: eeg 23.2%  emg 91.3%  early 83.1%  tcn 92.1%  late 90.9%  (7269 s)
+subject 23: eeg 20.7%  emg 95.4%  early 80.2%  tcn 95.4%  late 95.6%  (6741 s)
+subject 24: eeg 21.6%  emg 87.3%  early 65.3%  tcn 89.8%  late 88.6%  (6597 s)
+subject 25: eeg 19.0%  emg 92.6%  early 76.7%  tcn 91.4%  late 92.0%  (2718 s)
+
+multigrasp realMove: 25 subjects, 75 recordings
+subject  1: eeg 41.8%  emg 92.2%  early 81.1%  tcn 89.3%  late 88.9%  (2798 s)
+subject  6: eeg 36.4%  emg 92.4%  early 87.6%  tcn 91.1%  late 92.0%  (3305 s)
+subject  3: eeg 41.8%  emg 96.7%  early 88.2%  tcn 95.8%  late 96.0%  (3430 s)
+subject  5: eeg 41.1%  emg 97.3%  early 90.7%  tcn 96.4%  late 97.1%  (3817 s)
+subject  4: eeg 48.0%  emg 98.0%  early 88.0%  tcn 96.9%  late 97.6%  (3967 s)
+subject  2: eeg 40.0%  emg 98.7%  early 95.3%  tcn 99.3%  late 99.1%  (4200 s)
+subject  7: eeg 37.6%  emg 98.7%  early 95.1%  tcn 99.1%  late 96.9%  (3753 s)
+subject  9: eeg 34.7%  emg 94.4%  early 89.3%  tcn 94.9%  late 95.1%  (3304 s)
+subject 10: eeg 36.7%  emg 92.0%  early 89.1%  tcn 92.2%  late 92.0%  (3367 s)
+subject  8: eeg 39.6%  emg 98.2%  early 91.3%  tcn 97.3%  late 97.6%  (4215 s)
+subject 11: eeg 53.3%  emg 98.4%  early 94.2%  tcn 99.1%  late 99.3%  (4315 s)
+subject 12: eeg 53.6%  emg 98.4%  early 93.3%  tcn 97.6%  late 97.8%  (4233 s)
+subject 14: eeg 40.4%  emg 87.8%  early 80.0%  tcn 88.0%  late 89.1%  (3154 s)
+subject 15: eeg 38.9%  emg 91.1%  early 80.0%  tcn 91.8%  late 90.7%  (2865 s)
+subject 13: eeg 40.2%  emg 98.0%  early 88.9%  tcn 97.3%  late 97.6%  (3949 s)
+subject 16: eeg 36.9%  emg 91.8%  early 82.4%  tcn 92.9%  late 92.4%  (3289 s)
+subject 18: eeg 36.7%  emg 97.8%  early 90.7%  tcn 97.6%  late 97.8%  (3717 s)
+subject 17: eeg 51.8%  emg 96.4%  early 92.0%  tcn 96.9%  late 96.9%  (4850 s)
+subject 20: eeg 42.0%  emg 95.6%  early 94.7%  tcn 95.3%  late 95.6%  (3899 s)
+subject 19: eeg 43.6%  emg 97.8%  early 90.0%  tcn 97.8%  late 98.2%  (4104 s)
+subject 21: eeg 34.9%  emg 94.0%  early 86.2%  tcn 91.8%  late 91.6%  (3606 s)
+subject 22: eeg 35.3%  emg 95.6%  early 86.7%  tcn 94.2%  late 95.8%  (3700 s)
+subject 23: eeg 32.9%  emg 95.3%  early 92.2%  tcn 96.0%  late 96.4%  (3020 s)
+subject 24: eeg 36.7%  emg 95.6%  early 90.7%  tcn 93.3%  late 94.2%  (2162 s)
+subject 25: eeg 51.6%  emg 97.3%  early 88.9%  tcn 97.3%  late 96.9%  (1725 s)
+
+twist realMove: 25 subjects, 72 recordings
+subject  3: eeg 52.0%  emg 74.3%  early 55.7%  tcn 74.3%  late 76.0%  (1710 s)
+subject  1: eeg 52.0%  emg 90.7%  early 88.1%  tcn 90.1%  late 89.7%  (2317 s)
+subject  6: eeg 50.0%  emg 92.3%  early 85.0%  tcn 91.7%  late 92.7%  (2433 s)
+subject  5: eeg 52.7%  emg 96.0%  early 92.7%  tcn 95.3%  late 94.7%  (2564 s)
+subject  4: eeg 50.0%  emg 98.0%  early 91.3%  tcn 98.3%  late 98.7%  (2824 s)
+subject  2: eeg 50.7%  emg 95.7%  early 96.7%  tcn 99.0%  late 96.3%  (3011 s)
+subject  7: eeg 51.0%  emg 99.0%  early 89.3%  tcn 98.7%  late 99.0%  (2464 s)
+subject 11: eeg 46.7%  emg 83.0%  early 73.0%  tcn 81.7%  late 83.3%  (1837 s)
+subject  8: eeg 51.3%  emg 96.3%  early 93.7%  tcn 96.3%  late 97.0%  (2530 s)
+subject 10: eeg 48.7%  emg 91.0%  early 92.7%  tcn 91.7%  late 91.3%  (2603 s)
+subject  9: eeg 51.0%  emg 97.7%  early 94.7%  tcn 97.0%  late 97.3%  (2835 s)
+subject 12: eeg 51.0%  emg 94.7%  early 93.0%  tcn 97.0%  late 95.7%  (2893 s)
+subject 14: eeg 47.0%  emg 94.5%  early 90.0%  tcn 94.0%  late 94.5%  (1759 s)
+subject 16: eeg 49.0%  emg 88.0%  early 87.5%  tcn 88.0%  late 89.0%  (1422 s)
+subject 13: eeg 50.3%  emg 98.0%  early 96.7%  tcn 98.3%  late 98.0%  (2885 s)
+subject 15: eeg 57.3%  emg 97.7%  early 94.0%  tcn 97.7%  late 97.3%  (2502 s)
+subject 17: eeg 50.0%  emg 99.0%  early 98.5%  tcn 99.0%  late 99.0%  (2238 s)
+subject 18: eeg 50.7%  emg 99.3%  early 93.0%  tcn 99.7%  late 99.3%  (2889 s)
+subject 20: eeg 52.0%  emg 89.3%  early 87.3%  tcn 91.7%  late 93.3%  (2442 s)
+subject 21: eeg 49.7%  emg 90.0%  early 92.3%  tcn 91.0%  late 89.7%  (2449 s)
+subject 19: eeg 56.7%  emg 100.0%  early 96.7%  tcn 100.0%  late 100.0%  (3450 s)
+subject 22: eeg 58.3%  emg 97.7%  early 91.7%  tcn 97.7%  late 97.7%  (2542 s)
+subject 23: eeg 52.7%  emg 98.7%  early 91.7%  tcn 99.3%  late 99.3%  (2673 s)
+subject 25: eeg 56.0%  emg 95.0%  early 82.7%  tcn 94.3%  late 95.7%  (1399 s)
+subject 24: eeg 49.7%  emg 98.0%  early 92.7%  tcn 98.0%  late 96.7%  (1682 s)
+
+reaching MI: 25 subjects, 73 recordings
+subject  5: eeg 16.9%  emg 16.9%  early 17.1%  tcn 16.1%  late 15.6%  (2939 s)
+subject  3: eeg 18.4%  emg 15.2%  early 16.8%  tcn 16.0%  late 17.7%  (3069 s)
+subject  4: eeg 19.0%  emg 16.6%  early 16.9%  tcn 17.7%  late 18.9%  (3141 s)
+subject  1: eeg 20.1%  emg 19.2%  early 18.7%  tcn 18.9%  late 19.8%  (3539 s)
+subject  2: eeg 20.0%  emg 31.3%  early 28.2%  tcn 32.4%  late 32.8%  (3742 s)
+subject  6: eeg 17.8%  emg 46.9%  early 38.1%  tcn 45.2%  late 46.0%  (4491 s)
+subject  9: eeg 17.2%  emg 15.2%  early 16.2%  tcn 16.8%  late 16.8%  (2852 s)
+subject  8: eeg 18.8%  emg 16.2%  early 16.4%  tcn 18.4%  late 17.2%  (3118 s)
+subject 10: eeg 17.2%  emg 21.2%  early 18.7%  tcn 20.2%  late 20.4%  (3301 s)
+subject 12: eeg 19.4%  emg 17.4%  early 18.8%  tcn 17.9%  late 19.0%  (3448 s)
+subject  7: eeg 33.0%  emg 34.3%  early 37.0%  tcn 43.7%  late 44.9%  (5022 s)
+subject 13: eeg 19.2%  emg 22.8%  early 20.0%  tcn 23.5%  late 21.5%  (2137 s)
+subject 11: eeg 57.2%  emg 31.9%  early 52.3%  tcn 59.0%  late 59.3%  (5460 s)
+subject 14: eeg 17.9%  emg 17.1%  early 16.6%  tcn 16.0%  late 16.7%  (3073 s)
+subject 17: eeg 17.7%  emg 16.3%  early 16.8%  tcn 16.5%  late 16.2%  (2211 s)
+subject 15: eeg 16.6%  emg 22.9%  early 20.3%  tcn 22.7%  late 22.8%  (3352 s)
+subject 18: eeg 21.3%  emg 16.9%  early 18.3%  tcn 17.9%  late 19.4%  (3140 s)
+subject 16: eeg 17.2%  emg 22.1%  early 21.6%  tcn 24.2%  late 22.9%  (3485 s)
+subject 20: eeg 18.0%  emg 16.8%  early 18.0%  tcn 18.1%  late 16.9%  (3341 s)
+subject 19: eeg 21.4%  emg 15.9%  early 18.1%  tcn 19.9%  late 18.0%  (3482 s)
+subject 21: eeg 19.9%  emg 18.1%  early 17.7%  tcn 19.4%  late 20.2%  (3207 s)
+subject 22: eeg 20.6%  emg 17.9%  early 19.4%  tcn 18.4%  late 20.8%  (3218 s)
+subject 24: eeg 17.7%  emg 19.6%  early 17.4%  tcn 21.0%  late 20.2%  (2540 s)
+subject 23: eeg 19.7%  emg 32.4%  early 29.0%  tcn 34.2%  late 34.8%  (2987 s)
+subject 25: eeg 16.6%  emg 16.2%  early 17.4%  tcn 17.6%  late 16.2%  (1732 s)
+
+multigrasp MI: 25 subjects, 73 recordings
+subject  3: eeg 33.8%  emg 34.4%  early 33.1%  tcn 34.4%  late 33.8%  (1370 s)
+subject  5: eeg 36.4%  emg 31.1%  early 34.4%  tcn 34.0%  late 33.1%  (1544 s)
+subject  4: eeg 38.2%  emg 32.0%  early 37.8%  tcn 35.6%  late 36.2%  (1776 s)
+subject  6: eeg 39.1%  emg 48.7%  early 38.7%  tcn 45.6%  late 48.4%  (1804 s)
+subject  1: eeg 44.9%  emg 35.6%  early 38.9%  tcn 45.3%  late 46.4%  (1828 s)
+subject  2: eeg 36.9%  emg 36.4%  early 36.2%  tcn 36.9%  late 37.6%  (1873 s)
+subject  8: eeg 38.2%  emg 31.3%  early 32.9%  tcn 34.0%  late 38.2%  (1713 s)
+subject  7: eeg 32.9%  emg 47.8%  early 42.4%  tcn 47.3%  late 49.8%  (1981 s)
+subject  9: eeg 33.3%  emg 34.7%  early 33.1%  tcn 34.4%  late 33.1%  (1642 s)
+subject 10: eeg 32.9%  emg 40.9%  early 37.6%  tcn 43.6%  late 42.4%  (1677 s)
+subject 11: eeg 37.1%  emg 38.4%  early 35.1%  tcn 42.2%  late 40.2%  (1824 s)
+subject 12: eeg 39.1%  emg 32.9%  early 34.2%  tcn 40.7%  late 40.0%  (1964 s)
+subject 14: eeg 35.3%  emg 34.7%  early 38.0%  tcn 34.0%  late 36.3%  (1171 s)
+subject 16: eeg 32.0%  emg 38.7%  early 33.7%  tcn 38.3%  late 35.3%  (1311 s)
+subject 13: eeg 34.9%  emg 36.4%  early 34.7%  tcn 32.7%  late 34.4%  (1875 s)
+subject 17: eeg 34.7%  emg 32.9%  early 34.2%  tcn 30.9%  late 32.0%  (1531 s)
+subject 15: eeg 33.1%  emg 39.8%  early 38.7%  tcn 39.6%  late 38.0%  (1886 s)
+subject 18: eeg 36.2%  emg 32.9%  early 35.6%  tcn 35.3%  late 36.2%  (1750 s)
+subject 19: eeg 34.4%  emg 32.4%  early 31.1%  tcn 34.0%  late 34.0%  (1683 s)
+subject 20: eeg 34.0%  emg 35.1%  early 38.0%  tcn 34.2%  late 38.7%  (1773 s)
+subject 22: eeg 33.1%  emg 32.9%  early 34.4%  tcn 33.1%  late 31.3%  (1454 s)
+subject 23: eeg 33.8%  emg 44.7%  early 39.8%  tcn 45.8%  late 47.6%  (1783 s)
+subject 21: eeg 34.2%  emg 33.6%  early 37.3%  tcn 36.4%  late 36.4%  (1972 s)
+subject 24: eeg 36.0%  emg 32.9%  early 34.2%  tcn 34.7%  late 36.0%  (1604 s)
+subject 25: eeg 36.0%  emg 35.8%  early 36.2%  tcn 37.8%  late 37.1%  (1339 s)
+
+twist MI: 25 subjects, 74 recordings
+subject  4: eeg 51.0%  emg 52.7%  early 49.7%  tcn 49.3%  late 50.0%  (818 s)
+subject  2: eeg 51.3%  emg 54.3%  early 56.7%  tcn 59.7%  late 59.3%  (941 s)
+subject  5: eeg 50.7%  emg 50.3%  early 49.3%  tcn 50.0%  late 49.7%  (942 s)
+subject  6: eeg 50.0%  emg 57.7%  early 47.7%  tcn 57.7%  late 56.3%  (944 s)
+subject  1: eeg 47.3%  emg 62.3%  early 59.7%  tcn 59.7%  late 57.0%  (962 s)
+subject  3: eeg 48.7%  emg 75.7%  early 64.7%  tcn 74.0%  late 73.0%  (1022 s)
+subject  7: eeg 51.3%  emg 64.7%  early 53.7%  tcn 63.3%  late 63.0%  (1223 s)
+subject  9: eeg 47.7%  emg 47.7%  early 46.0%  tcn 46.7%  late 48.7%  (1132 s)
+subject  8: eeg 52.0%  emg 51.0%  early 51.3%  tcn 54.0%  late 54.0%  (1219 s)
+subject 12: eeg 51.0%  emg 49.0%  early 49.0%  tcn 45.0%  late 51.0%  (1266 s)
+subject 11: eeg 55.3%  emg 50.0%  early 50.0%  tcn 54.0%  late 55.3%  (1354 s)
+subject 10: eeg 49.3%  emg 68.3%  early 60.3%  tcn 69.3%  late 66.3%  (1793 s)
+subject 15: eeg 50.0%  emg 49.3%  early 49.0%  tcn 49.3%  late 47.7%  (1129 s)
+subject 17: eeg 57.0%  emg 55.5%  early 54.0%  tcn 57.0%  late 57.5%  (1043 s)
+subject 13: eeg 59.3%  emg 51.7%  early 53.3%  tcn 54.7%  late 58.0%  (1428 s)
+subject 14: eeg 51.0%  emg 47.3%  early 46.0%  tcn 47.0%  late 50.0%  (1417 s)
+subject 16: eeg 52.0%  emg 50.3%  early 51.0%  tcn 53.3%  late 53.0%  (1237 s)
+subject 18: eeg 52.3%  emg 48.0%  early 51.0%  tcn 50.3%  late 50.7%  (1383 s)
+subject 21: eeg 48.7%  emg 50.3%  early 51.7%  tcn 48.7%  late 50.7%  (1210 s)
+subject 20: eeg 49.0%  emg 51.3%  early 51.0%  tcn 48.7%  late 50.0%  (1336 s)
+subject 22: eeg 50.7%  emg 50.7%  early 52.0%  tcn 49.3%  late 51.0%  (1252 s)
+subject 19: eeg 51.7%  emg 67.0%  early 59.3%  tcn 68.3%  late 68.3%  (1538 s)
+subject 23: eeg 48.3%  emg 62.0%  early 54.3%  tcn 61.7%  late 62.0%  (1411 s)
+subject 24: eeg 48.7%  emg 59.0%  early 57.0%  tcn 54.7%  late 58.3%  (1172 s)
+subject 25: eeg 53.0%  emg 51.7%  early 50.0%  tcn 53.3%  late 54.3%  (881 s)
+
+  paradigm condition network  accuracy_mean  accuracy_std  macro_f1_mean  kappa_mean
+  reaching  realMove     eeg         0.2157        0.0384         0.1624      0.0589
+  reaching  realMove     emg         0.8656        0.0874         0.8628      0.8388
+  reaching  realMove   early         0.6868        0.1071         0.6775      0.6242
+  reaching  realMove     tcn         0.8716        0.0835         0.8693      0.8460
+  reaching  realMove    late         0.8608        0.0904         0.8583      0.8330
+multigrasp  realMove     eeg         0.4105        0.0607         0.3558      0.1157
+multigrasp  realMove     emg         0.9558        0.0292         0.9555      0.9337
+multigrasp  realMove   early         0.8907        0.0444         0.8887      0.8360
+multigrasp  realMove     tcn         0.9517        0.0311         0.9511      0.9276
+multigrasp  realMove    late         0.9530        0.0307         0.9526      0.9295
+     twist  realMove     eeg         0.5146        0.0293         0.4325      0.0291
+     twist  realMove     emg         0.9416        0.0592         0.9388      0.8831
+     twist  realMove   early         0.8962        0.0883         0.8917      0.7923
+     twist  realMove     tcn         0.9439        0.0608         0.9431      0.8878
+     twist  realMove    late         0.9445        0.0558         0.9429      0.8890
+  reaching        MI     eeg         0.2075        0.0824         0.1458      0.0490
+  reaching        MI     emg         0.2150        0.0788         0.1483      0.0580
+  reaching        MI   early         0.2184        0.0876         0.1534      0.0621
+  reaching        MI     tcn         0.2367        0.1095         0.1804      0.0841
+  reaching        MI    late         0.2380        0.1115         0.1899      0.0855
+multigrasp        MI     eeg         0.3563        0.0281         0.2833      0.0344
+multigrasp        MI     emg         0.3627        0.0483         0.2735      0.0441
+multigrasp        MI   early         0.3601        0.0264         0.2825      0.0402
+multigrasp        MI     tcn         0.3763        0.0478         0.2974      0.0645
+multigrasp        MI    late         0.3811        0.0515         0.3285      0.0717
+     twist        MI     eeg         0.5109        0.0281         0.4238      0.0219
+     twist        MI     emg         0.5511        0.0754         0.4689      0.1023
+     twist        MI   early         0.5271        0.0467         0.4605      0.0541
+     twist        MI     tcn         0.5516        0.0757         0.4970      0.1032
+     twist        MI    late         0.5581        0.0662         0.5090      0.1161

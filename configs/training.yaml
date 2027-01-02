@@ -1,9 +1,9 @@
 # The results go to results/<date>_<name>, with a copy of these values.
 # For another training change the values and the name.
-name: cross_ica
+name: cross_shuffled
 
 # Data
-processed: ica                            # folder in dataset/Jeong2020/processed
+processed: ica                           # folder in dataset/Jeong2020/processed
 paradigms: [reaching, multigrasp, twist]
 conditions: [realMove]                    # or [realMove, MI]
 # subjects: all, or a list. 1, 6, 11, 16 and 21 are kept for the final test on another day.
@@ -16,7 +16,7 @@ eeg_channels: all                         # or a list, as [FC3, C3, CP3, Cz]
 signals:
   eeg: EEGEncoder
   emg: EMGEncoder
-shuffled: []                              # control: each trial gets this signal from another trial, as [eeg]
+shuffled: [eeg]                              # control: each trial gets this signal from another trial, as [eeg]
 
 # Fusions to compare: each one is a separate network. The two signals are joined:
 #   early                                 before the encoder, as channels of one signal

@@ -1,0 +1,79 @@
+nohup: ignoring input
+Results in /user/cvardaro/thesis-bci/results/2027-01-01_17-22_cross_shuffled
+
+reaching realMove: 20 subjects, 59 recordings
+subject  2: eeg 13.4%  emg 55.8%  tcn 56.4%  (432 s)
+subject  3: eeg 15.9%  emg 77.7%  tcn 76.8%  (373 s)
+subject  4: eeg 17.2%  emg 45.2%  tcn 46.2%  (564 s)
+subject  5: eeg 15.7%  emg 55.4%  tcn 53.2%  (449 s)
+subject  7: eeg 16.9%  emg 62.2%  tcn 62.4%  (437 s)
+subject  8: eeg 17.0%  emg 69.1%  tcn 69.4%  (409 s)
+subject  9: eeg 17.3%  emg 88.3%  tcn 87.3%  (158 s)
+subject 10: eeg 16.7%  emg 80.2%  tcn 79.7%  (369 s)
+subject 12: eeg 15.7%  emg 83.1%  tcn 77.7%  (383 s)
+subject 13: eeg 17.0%  emg 73.6%  tcn 77.0%  (379 s)
+subject 14: eeg 14.8%  emg 49.9%  tcn 49.1%  (403 s)
+subject 15: eeg 16.9%  emg 66.6%  tcn 66.6%  (384 s)
+subject 17: eeg 15.6%  emg 69.7%  tcn 73.0%  (450 s)
+subject 18: eeg 16.2%  emg 68.8%  tcn 70.4%  (364 s)
+subject 19: eeg 16.8%  emg 79.3%  tcn 80.3%  (545 s)
+subject 20: eeg 18.2%  emg 54.6%  tcn 59.0%  (415 s)
+subject 22: eeg 15.7%  emg 77.8%  tcn 81.1%  (394 s)
+subject 23: eeg 16.8%  emg 71.2%  tcn 67.7%  (432 s)
+subject 24: eeg 15.8%  emg 71.2%  tcn 73.9%  (448 s)
+subject 25: eeg 15.8%  emg 80.4%  tcn 80.3%  (388 s)
+
+multigrasp realMove: 20 subjects, 60 recordings
+subject  2: eeg 33.8%  emg 74.4%  tcn 74.7%  (146 s)
+subject  3: eeg 36.4%  emg 82.9%  tcn 84.9%  (238 s)
+subject  4: eeg 34.7%  emg 72.7%  tcn 72.0%  (157 s)
+subject  5: eeg 36.4%  emg 83.1%  tcn 77.8%  (289 s)
+subject  7: eeg 33.3%  emg 73.8%  tcn 65.8%  (283 s)
+subject  8: eeg 31.8%  emg 70.4%  tcn 68.7%  (322 s)
+subject  9: eeg 32.2%  emg 80.9%  tcn 81.6%  (178 s)
+subject 10: eeg 30.7%  emg 84.4%  tcn 84.2%  (195 s)
+subject 12: eeg 34.2%  emg 75.1%  tcn 66.2%  (236 s)
+subject 13: eeg 33.1%  emg 49.3%  tcn 50.0%  (161 s)
+subject 14: eeg 33.1%  emg 50.0%  tcn 49.8%  (123 s)
+subject 15: eeg 33.3%  emg 63.1%  tcn 62.7%  (137 s)
+subject 17: eeg 32.9%  emg 66.4%  tcn 63.3%  (177 s)
+subject 18: eeg 28.4%  emg 52.0%  tcn 51.1%  (179 s)
+subject 19: eeg 34.9%  emg 92.7%  tcn 93.3%  (258 s)
+subject 20: eeg 28.7%  emg 86.7%  tcn 84.9%  (193 s)
+subject 22: eeg 34.0%  emg 78.9%  tcn 78.7%  (185 s)
+subject 23: eeg 31.6%  emg 62.7%  tcn 65.6%  (103 s)
+subject 24: eeg 31.3%  emg 75.1%  tcn 76.4%  (136 s)
+subject 25: eeg 35.6%  emg 53.8%  tcn 55.3%  (180 s)
+
+twist realMove: 20 subjects, 58 recordings
+subject  2: eeg 49.7%  emg 97.0%  tcn 96.7%  (125 s)
+subject  3: eeg 50.0%  emg 53.3%  tcn 67.7%  (111 s)
+subject  4: eeg 50.0%  emg 99.7%  tcn 99.7%  (172 s)
+subject  5: eeg 50.7%  emg 89.7%  tcn 92.3%  (79 s)
+subject  7: eeg 49.0%  emg 98.3%  tcn 97.7%  (145 s)
+subject  8: eeg 50.0%  emg 70.3%  tcn 67.3%  (95 s)
+subject  9: eeg 53.7%  emg 75.7%  tcn 76.3%  (126 s)
+subject 10: eeg 50.0%  emg 88.3%  tcn 91.0%  (138 s)
+subject 12: eeg 50.0%  emg 95.0%  tcn 98.7%  (114 s)
+subject 13: eeg 49.3%  emg 69.7%  tcn 66.0%  (204 s)
+subject 14: eeg 49.5%  emg 74.0%  tcn 74.0%  (45 s)
+subject 15: eeg 49.7%  emg 86.3%  tcn 83.7%  (106 s)
+subject 17: eeg 53.5%  emg 74.5%  tcn 74.5%  (51 s)
+subject 18: eeg 50.0%  emg 83.3%  tcn 84.0%  (153 s)
+subject 19: eeg 50.0%  emg 85.3%  tcn 91.3%  (174 s)
+subject 20: eeg 50.0%  emg 91.7%  tcn 89.7%  (99 s)
+subject 22: eeg 50.0%  emg 89.7%  tcn 86.3%  (138 s)
+subject 23: eeg 54.0%  emg 80.7%  tcn 79.7%  (126 s)
+subject 24: eeg 51.7%  emg 95.7%  tcn 95.7%  (86 s)
+subject 25: eeg 49.0%  emg 76.0%  tcn 76.0%  (57 s)
+
+  paradigm condition network  accuracy_mean  accuracy_std  macro_f1_mean  kappa_mean
+  reaching  realMove     eeg         0.1626        0.0105         0.0940     -0.0049
+  reaching  realMove     emg         0.6901        0.1185         0.6684      0.6281
+  reaching  realMove     tcn         0.6938        0.1162         0.6723      0.6326
+multigrasp  realMove     eeg         0.3302        0.0220         0.2346     -0.0047
+multigrasp  realMove     emg         0.7142        0.1281         0.6773      0.5713
+multigrasp  realMove     tcn         0.7034        0.1268         0.6653      0.5552
+     twist  realMove     eeg         0.5048        0.0151         0.3945      0.0097
+     twist  realMove     emg         0.8371        0.1190         0.8167      0.6742
+     twist  realMove     tcn         0.8441        0.1112         0.8230      0.6882
