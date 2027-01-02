@@ -24,6 +24,13 @@ def shuffle_trials(trials, seed):
     return other
 
 
+def normalize_recordings(x, trials):
+    """Each channel z-scored on its own recording. It needs no classes, so it can be done on a new day too."""
+    for rows in trials.groupby(["subject", "session"]).indices.values():
+        x[rows] = (x[rows] - x[rows].mean((0, 2), keepdims=True)) / x[rows].std((0, 2), keepdims=True)
+    return x
+
+
 def normalize(x, fold, device):
     """Training, validation and test trials, with each channel z-scored on the training trials."""
     train = x[fold["train"]]
@@ -81,7 +88,7 @@ def run_fold(x, y, fold, n_classes, config):
 
     Every network starts from the same seed. Every fusion starts from a copy of the same encoders, except the early
     one: it joins the signals before the encoder, so it has its own.
-    Returns {network: (history, best epoch, predicted classes)}.
+    Returns {network: (history, best epoch, class scores of the test trials)}.
     """
     device = config["device"]
     inputs = {name: normalize(signal, fold, device) for name, signal in x.items()}
@@ -90,7 +97,7 @@ def run_fold(x, y, fold, n_classes, config):
     def train_and_test(network, signals, encoder_lr):
         parts = {part: [inputs[signal][part] for signal in signals] for part in fold}
         history, best = fit(network.to(device), parts, classes, encoder_lr, config)
-        return history, best, predict(network, parts["test"]).argmax(1).cpu().numpy()
+        return history, best, predict(network, parts["test"]).cpu().numpy()
 
     encoders, results = [], {}
     for name, signal in x.items():
@@ -119,15 +126,19 @@ def run_subject(subject, recordings, paradigm, condition, config):
     x, y, trials = load_trials(recordings, config)
     for name in config["shuffled"]:                             # a control: this signal says nothing about the class
         x[name] = x[name][shuffle_trials(trials, config["seed"])]
+    if config["normalization"] == "recording":
+        x = {name: normalize_recordings(signal, trials) for name, signal in x.items()}
 
     for number, (session, fold) in enumerate(make_folds(trials, y, subject, config), 1):
         true = y[fold["test"]]
-        for network, (epochs, best, predicted) in run_fold(x, y, fold, len(classes), config).items():
+        for network, (epochs, best, scores) in run_fold(x, y, fold, len(classes), config).items():
+            predicted = scores.argmax(1)
             row = {"paradigm": paradigm, "condition": condition, "network": network, "subject": subject,
                    "session": session, "fold": number}
             history += [{**row, **epoch} for epoch in epochs]
-            predictions += [{**row, "trial": trial, "true": classes[a], "predicted": classes[b]}
-                            for trial, a, b in zip(trials.trial[fold["test"]], true, predicted)]
+            predictions += [{**row, "trial": trial, "true": classes[a], "predicted": classes[b],
+                             "scores": " ".join(f"{score:.2f}" for score in values)}    # classes as in data.yaml
+                            for trial, a, b, values in zip(trials.trial[fold["test"]], true, predicted, scores)]
             folds.append({**row, **classification_metrics(true, predicted), "train_accuracy": best["train_accuracy"],
                           "val_accuracy": best["val_accuracy"], "best_epoch": best["epoch"]})
     tables = {"history": pd.DataFrame(history), "predictions": pd.DataFrame(predictions), "folds": pd.DataFrame(folds)}

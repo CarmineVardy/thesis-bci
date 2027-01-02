@@ -1,9 +1,9 @@
 # The results go to results/<date>_<name>, with a copy of these values.
 # For another training change the values and the name.
-name: cross_shuffled
+name: cross_norm_ica
 
 # Data
-processed: ica                           # folder in dataset/Jeong2020/processed
+processed: ica                            # folder in dataset/Jeong2020/processed
 paradigms: [reaching, multigrasp, twist]
 conditions: [realMove]                    # or [realMove, MI]
 # subjects: all, or a list. 1, 6, 11, 16 and 21 are kept for the final test on another day.
@@ -11,12 +11,13 @@ subjects: [2, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 15, 17, 18, 19, 20, 22, 23, 24, 
 exclude: [sub09_ses1_reaching_realMove]   # recordings left out: in this one the EMG is at chance level
 window: [0.0, 2.0]                        # seconds from the start of the movement
 eeg_channels: all                         # or a list, as [FC3, C3, CP3, Cz]
+normalization: recording                  # z-score on each recording by itself, or training: on the training trials
 
 # Signals to use (eeg, emg, or eog for the eyes) and their encoders. With two signals there are also the fusions.
 signals:
   eeg: EEGEncoder
   emg: EMGEncoder
-shuffled: [eeg]                              # control: each trial gets this signal from another trial, as [eeg]
+shuffled: []                              # control: each trial gets this signal from another trial, as [eeg]
 
 # Fusions to compare: each one is a separate network. The two signals are joined:
 #   early                                 before the encoder, as channels of one signal
